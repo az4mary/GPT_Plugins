@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "story-atlas",
+  "version": "1.0.0",
+  "description": "Develop original fiction and build evidence-led documentaries, from source review to approved storylines.",
+  "keywords": ["fiction", "documentary", "research", "writing"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Story Atlas",
+        "shortDescription": "Write fiction and plan evidence-led documentaries.",
+        "longDescription": "Develop original fiction with a story bible, or audit sources and map them to an approval-gated documentary storyline. Templates cover sources, claims, chronology, scene beats, and archival rights.",
+        "defaultPrompt": [
+          "Audit these documentary sources and identify what must be verified before outlining.",
+          "Turn this evidence ledger into a provisional chronological scene map, not a script.",
+          "Outline my fiction premise and start a story bible for character and timeline continuity."
+        ],
+        "brandColor": "#17283D",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}
