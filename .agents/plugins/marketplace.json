@@ -1,0 +1,20 @@
+{
+  "name": "gpt-plugins",
+  "interface": {
+    "displayName": "GPT Plugins (local)"
+  },
+  "plugins": [
+    {
+      "name": "story-atlas",
+      "source": {
+        "source": "local",
+        "path": "./Story_Atlas_v1.0"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

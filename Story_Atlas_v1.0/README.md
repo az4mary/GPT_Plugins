@@ -1,35 +1,32 @@
-# Story Atlas v1.0.0
+# Story Atlas
 
-An independently written, skills-only plugin for original fiction and evidence-led documentaries. It contains no third-party GPT prompt, proprietary assets, private conversation excerpts, project source files, API keys, or external service integrations. It is not affiliated with any similarly named GPT or plugin.
+Story Atlas is a skills-only plugin for original fiction and evidence-led documentaries. It is an independent project, not a migration of or an official replacement for another GPT.
+
+## What it does
 
 | Skill | Use it to |
-|---|---|
-| story-atlas | Start or resume, route work, and carry forward approval status |
-| fiction-workshop | Develop and revise fiction and maintain a story bible |
-| documentary-research | Review actual sources and build a claim ledger and chronology |
-| documentary-storyline | Create source-linked scene maps, rights logs, and approval packets |
+| --- | --- |
+| [Story Atlas](skills/story-atlas/SKILL.md) | Start or resume work and carry forward project constraints, decisions, and approvals. |
+| [Fiction workshop](skills/fiction-workshop/SKILL.md) | Build characters and worlds, draft or revise scenes, and check continuity against a story bible. |
+| [Documentary research](skills/documentary-research/SKILL.md) | Review the underlying sources, separate claims from evidence, and build a sourced timeline. |
+| [Documentary storyline](skills/documentary-storyline/SKILL.md) | Map evidence to scenes, track archival rights, and prepare a treatment for review before scripting. |
 
-## Test privately on ChatGPT desktop or Codex
+## Install for local testing
 
-1. Keep this ZIP for sharing or extract its contents as the plugin folder. The ZIP root is the plugin root: `plugin.json` and `skills/` belong together.
-2. Expose the folder through a local marketplace using [OpenAI’s local installation guide](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually). In a repository, put the extracted folder at `plugins/story-atlas/`; add the following entry to the repository-root file `.agents/plugins/marketplace.json` (merge into an existing list, do not replace it):
+1. Clone the repository and open its root folder in ChatGPT desktop in Work or Codex.
+2. In **Plugins**, choose **GPT Plugins (local)** and install **Story Atlas**. Restart the app if the marketplace does not appear after opening the project. Account or workspace settings may restrict local plugins.
+3. Start a fresh conversation and try one of the prompts below.
 
-       {
-         "name": "local-writing",
-         "interface": {"displayName": "Local Writing"},
-         "plugins": [{
-           "name": "story-atlas",
-           "source": {"source":"local","path":"./plugins/story-atlas"},
-           "policy": {"installation":"AVAILABLE","authentication":"ON_INSTALL"},
-           "category":"Productivity"
-         }]
-       }
+The marketplace entry is already [in this repository](../.agents/plugins/marketplace.json). If you copy the package into another workspace, follow the [local plugin installation guide](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually) and keep `plugin.json`, `assets/`, and `skills/` together.
 
-3. Restart ChatGPT desktop, switch to Work or Codex, open Plugins, select the marketplace and install Story Atlas. Start a fresh chat. Try the sample prompts in `qa/smoke-tests.json`. Marketplace availability varies by account, workspace, and client.
+## Try a prompt
 
-A current-project starter: “Use Story Atlas in research-audit mode. Adopt my existing project decision log as the phase record. Audit the materials I provide, flag any unverified claims, and produce no script.”
+- **Fiction:** “Draft a first-person scene about a cartographer who discovers her house is missing from every map. Start a story bible only if I ask.”
+- **Documentary research:** “Audit these sources. Separate what you've read from what is merely registered, and flag any claim that can't be verified.”
+- **Documentary planning:** “Map these verified claims into chronological scene beats. Track asset rights and stop before writing narration.”
 
-## Tools and data
-No external server or sign-in is required by this package. Host tools such as search, Canvas, and file execution are not bundled or guaranteed. If a tool is missing, the skills fall back to supplied text/files and report the gap. Pass a project checkpoint, source ledger, or story bible when resuming in a new chat; the plugin does not automatically import previous chats or retain projects.
+## Tools, data, and verification
 
-This package is for private testing. It is not uploaded, published, dashboard-reviewed, or verified in a live ChatGPT desktop conversation. For public distribution, complete the verified developer identity and required listing/review details using [OpenAI’s submission guide](https://developers.openai.com/plugins/deploy/submission).
+The package includes no external server, credentials, private project material, or dedicated storage. Host tools like web search and Canvas depend on where the plugin runs. To resume in a new chat, provide the project checkpoint, source ledger, or story bible.
+
+Run the repository checks, then use the [manual smoke tests](qa/smoke-tests.json) to test behavior in a fresh conversation. See [build verification](qa/BUILD.md) for what was and wasn't tested. The GitHub checkout is not a ChatGPT Plugin Directory listing.
