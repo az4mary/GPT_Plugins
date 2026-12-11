@@ -8,7 +8,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Story Atlas",
-        "shortDescription": "Write fiction and plan evidence-led documentaries.",
+        "shortDescription": "Fiction & documentary writing",
+        "category": "Productivity",
         "longDescription": "Develop original fiction with a story bible, or audit sources and map them to an approval-gated documentary storyline. Templates cover sources, claims, chronology, scene beats, and archival rights.",
         "defaultPrompt": [
           "Audit these documentary sources and identify what must be verified before outlining.",
